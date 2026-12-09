@@ -27,11 +27,16 @@ sys.stderr = __err
 __dsh_inputs = list(__dsh_stdin)
 
 def __dsh_input(prompt=""):
-    if prompt:
-        print(prompt, end="")
     if not __dsh_inputs:
+        if prompt:
+            print(prompt, end="")
         raise RuntimeError("这道题需要输入：请在编辑器下方「运行输入」里，每行填一个值，再点运行。")
-    return __dsh_inputs.pop(0)
+    __value = __dsh_inputs.pop(0)
+    if prompt:
+        print(f"{prompt}{__value}")
+    else:
+        print(__value)
+    return __value
 
 builtins.input = __dsh_input
 
