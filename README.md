@@ -38,23 +38,13 @@ C:\Dev\bin\cloudflared.exe tunnel --url http://127.0.0.1:3000
 - **进度保存在本机**：`localStorage`，无需登录；进度环、课程完成状态、练习通过数都会保留。
 - **配套视频**：每课侧栏给出精选 B 站外链（33 课共 37 条），另有 `/videos` 视频专区；站内不搬运、不托管视频，看完仍要回来自己敲。
 
-## AI 配置（可选）
+## AI 配置（用户自填）
 
 不配置也能学完所有课程、跑所有练习；只有「AI 讲错」「AI 出题」需要 AI 通道。
 
-两种配置方式，任选其一：
+AI Key 由**访问者自己填**：点右上角 ⚙️，粘贴 DeepSeek API Key。它只存在当前浏览器的 `localStorage`，请求经本站的 `/api/ai/*` 转发给 DeepSeek；本站不提供公共 Key，也不从服务端环境变量读取。
 
-1. **页面上填**（推荐，不改环境变量）：点右上角 ⚙️，粘贴 DeepSeek API Key。只存在当前浏览器的 `localStorage`，请求经本站转发给 DeepSeek，不写入本站存储。
-2. **服务端环境变量**：启动前设置
-
-```powershell
-$env:DEEPSEEK_API_KEY = "你的 key"
-$env:DEEPSEEK_BASE_URL = "https://api.deepseek.com"   # 可选
-$env:DEEPSEEK_MODEL = "deepseek-chat"                 # 可选
-pnpm start
-```
-
-> 真实 key 不要写进仓库、不要提交。
+> 换设备、换浏览器、清缓存后都要重新填。真实 key 不要写进仓库、不要提交。
 
 ## 项目结构
 
@@ -66,7 +56,6 @@ app/
   ai-lab/page.tsx          AI 出题实验室
   api/ai/explain/route.ts  AI 讲错
   api/ai/exercise/route.ts AI 出题（含格式校验）
-  api/ai/status/route.ts   是否已配置服务端 AI 通道
 components/                CodeRunner、课程卡、练习卡、吉祥物、樱花等
 lib/
   lessons/                 33 节课文与练习数据
@@ -91,3 +80,11 @@ python qa\final_smoke.py
 ## 技术栈
 
 Next.js 16.5.1（App Router / Turbopack）· TypeScript · Tailwind CSS v4 · CodeMirror 6 · Pyodide 314 · react-markdown · lucide-react · canvas-confetti。
+
+## 部署说明
+
+本项目的 AI 讲错/出题是 Next.js Route Handler（`/api/ai/*`），需要 Node 运行时。
+
+- **GitHub 仓库**：可以托管源码、做版本管理。
+- **GitHub Pages**：只能托管静态文件，无法运行 `/api/ai/*`；AI 功能会失效。若要保留 AI，请部署到 Vercel / Netlify 等支持 Next.js 的平台，或在自己的服务器上 `pnpm start`。
+- **Vercel**：导入本仓库即可，构建命令 `pnpm build`，无需配置任何 AI 环境变量；访问者自己在页面里填 Key。
