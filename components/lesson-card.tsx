@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Clock3 } from "lucide-react";
 import type { Lesson } from "@/lib/types";
 import { useProgress } from "@/lib/progress";
@@ -14,7 +13,7 @@ export function LessonCard({ lesson, index }: { lesson: Lesson; index: number })
   const pct = total > 0 ? Math.round((passed / total) * 100) : 0;
 
   return (
-    <Link href={`/learn/${lesson.slug}`} className={cn("lesson-card group", done && "done")}>
+    <a href={`/learn/${lesson.slug}`} className={cn("lesson-card group", done && "done")}>
       <div className="flex items-start justify-between gap-2">
         <span className="lesson-emoji">{lesson.emoji}</span>
         <span className="text-[10px] font-black tracking-[0.16em] text-[color:var(--ink-soft)]/60">
@@ -47,6 +46,6 @@ export function LessonCard({ lesson, index }: { lesson: Lesson; index: number })
           style={{ width: `${Math.max(pct, done ? 100 : 0)}%` }}
         />
       </div>
-    </Link>
+    </a>
   );
 }

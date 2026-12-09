@@ -1,7 +1,7 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages -- full page navigation is intentional for reliability on weak networks */
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -75,13 +75,13 @@ export function LessonView({
   return (
     <div className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
       <nav className="mb-4 flex items-center gap-1.5 text-xs font-bold text-[color:var(--ink-soft)]">
-        <Link href="/" className="hover:text-[color:var(--pink-deep)]">
+        <a href="/" className="hover:text-[color:var(--pink-deep)]">
           首页
-        </Link>
+        </a>
         <span className="opacity-40">/</span>
-        <Link href="/learn" className="hover:text-[color:var(--pink-deep)]">
+        <a href="/learn" className="hover:text-[color:var(--pink-deep)]">
           全部课程
-        </Link>
+        </a>
         <span className="opacity-40">/</span>
         <span className="text-[color:var(--ink)]">第 {lesson.order} 课</span>
       </nav>
@@ -137,7 +137,7 @@ export function LessonView({
                 {phase.lessons.map((l) => {
                   const done = progress.completedLessons.includes(l.id);
                   return (
-                    <Link
+                    <a
                       key={l.id}
                       href={`/learn/${l.slug}`}
                       onClick={() => setNavOpen(false)}
@@ -145,7 +145,7 @@ export function LessonView({
                     >
                       <span className="num">{done ? "✓" : l.order}</span>
                       <span className="truncate">{l.title}</span>
-                    </Link>
+                    </a>
                   );
                 })}
               </div>
@@ -212,12 +212,12 @@ export function LessonView({
               </a>
             )}
 
-            <Link
+            <a
               href="/videos"
               className="mt-2 inline-flex items-center gap-1 text-[9px] font-black text-[color:var(--ink-soft)] hover:text-[color:var(--pink-deep)]"
             >
               看全部 33 课视频 <ArrowRight size={10} />
-            </Link>
+            </a>
             <p className="mt-1 text-[9px] text-[color:var(--ink-soft)]/55">外链 B 站，非本站托管</p>
           </div>
         </aside>
@@ -361,34 +361,34 @@ export function LessonView({
 
           <nav className="grid gap-3 sm:grid-cols-2">
             {prev ? (
-              <Link href={`/learn/${prev.slug}`} className="anime-card group flex items-center gap-3 p-4">
+              <a href={`/learn/${prev.slug}`} className="anime-card group flex items-center gap-3 p-4">
                 <ArrowLeft size={18} className="text-[color:var(--pink-deep)]" />
                 <div>
                   <div className="text-[10px] font-bold text-[color:var(--ink-soft)]">上一课</div>
                   <div className="text-sm font-black group-hover:underline">{prev.title}</div>
                 </div>
-              </Link>
+              </a>
             ) : (
               <div className="rounded-2xl border border-dashed border-[color:var(--line)] p-4 text-xs text-[color:var(--ink-soft)]">
                 这是第一课，从这里开始 🌱
               </div>
             )}
             {next ? (
-              <Link href={`/learn/${next.slug}`} className="anime-card group flex items-center justify-end gap-3 p-4 text-right">
+              <a href={`/learn/${next.slug}`} className="anime-card group flex items-center justify-end gap-3 p-4 text-right">
                 <div>
                   <div className="text-[10px] font-bold text-[color:var(--ink-soft)]">下一课</div>
                   <div className="text-sm font-black group-hover:underline">{next.title}</div>
                 </div>
                 <ArrowRight size={18} className="text-[color:var(--pink-deep)]" />
-              </Link>
+              </a>
             ) : (
-              <Link href="/ai-lab" className="anime-card group flex items-center justify-end gap-3 p-4 text-right">
+              <a href="/ai-lab" className="anime-card group flex items-center justify-end gap-3 p-4 text-right">
                 <div>
                   <div className="text-[10px] font-bold text-[color:var(--ink-soft)]">全部课程完成</div>
                   <div className="text-sm font-black group-hover:underline">去 AI 出题挑战一下</div>
                 </div>
                 <Sparkles size={18} className="text-[color:var(--pink-deep)]" />
-              </Link>
+              </a>
             )}
           </nav>
         </div>

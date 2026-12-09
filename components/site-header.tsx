@@ -1,8 +1,8 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages -- full page navigation is intentional for reliability on weak networks */
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
 import { Settings, Sparkles } from "lucide-react";
 import { lessons, totalLessons } from "@/lib/lessons";
 import { useProgress } from "@/lib/progress";
@@ -34,7 +34,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="mx-auto flex h-[68px] max-w-6xl items-center gap-3 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0">
+        <a href="/" className="flex items-center gap-2.5 shrink-0">
           <span className="brand-mark overflow-hidden p-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -50,16 +50,16 @@ export function SiteHeader() {
               PYTHON ACADEMY
             </span>
           </span>
-        </Link>
+        </a>
 
         <nav className="ml-3 hidden items-center gap-0.5 md:flex">
           {NAV.map((item) => {
             const active =
               item.href === "/" ? pathname === "/" : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
             return (
-              <Link key={item.href} href={item.href} className={`nav-link ${active ? "active" : ""}`}>
+              <a key={item.href} href={item.href} className={`nav-link ${active ? "active" : ""}`}>
                 {item.label}
-              </Link>
+              </a>
             );
           })}
         </nav>
@@ -71,10 +71,10 @@ export function SiteHeader() {
               {done}/{totalLessons}
             </span>
           </div>
-          <Link href={last ? `/learn/${last.slug}` : "/learn"} className="btn btn-primary !px-4 !py-2 text-xs">
+          <a href={last ? `/learn/${last.slug}` : "/learn"} className="btn btn-primary !px-4 !py-2 text-xs">
             <Sparkles size={14} />
             {last ? "继续学习" : "开始学习"}
-          </Link>
+          </a>
           <button
             type="button"
             className="btn btn-ghost !px-2.5"
@@ -91,9 +91,9 @@ export function SiteHeader() {
           const active =
             item.href === "/" ? pathname === "/" : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
           return (
-            <Link key={item.href} href={item.href} className={`nav-link !px-3 !py-1.5 text-[12px] ${active ? "active" : ""}`}>
+            <a key={item.href} href={item.href} className={`nav-link !px-3 !py-1.5 text-[12px] ${active ? "active" : ""}`}>
               {item.label}
-            </Link>
+            </a>
           );
         })}
         <span className="ml-auto shrink-0 text-[10px] font-bold text-[color:var(--ink-soft)]">

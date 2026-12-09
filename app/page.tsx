@@ -1,4 +1,4 @@
-import Link from "next/link";
+/* eslint-disable @next/next/no-html-link-for-pages -- full page navigation is intentional for reliability on weak networks */
 import {
   ArrowRight,
   BookOpen,
@@ -78,12 +78,12 @@ export default function HomePage() {
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link href="/learn/hello-python" className="btn btn-primary !px-6 !py-3">
+            <a href="/learn/hello-python" className="btn btn-primary !px-6 !py-3">
               <Play size={17} fill="currentColor" /> 从第一课开始
-            </Link>
-            <Link href="/playground" className="btn btn-soft !px-5 !py-3">
+            </a>
+            <a href="/playground" className="btn btn-soft !px-5 !py-3">
               <TerminalSquare size={17} /> 先随便跑跑
-            </Link>
+            </a>
           </div>
 
           <div className="mt-8 grid max-w-lg grid-cols-3 gap-2.5">
@@ -170,9 +170,9 @@ export default function HomePage() {
             <div className="section-kicker">LEARNING PATH</div>
             <h2 className="section-title">七个阶段，从打招呼到做出作品</h2>
           </div>
-          <Link href="/learn" className="btn btn-ghost !text-xs">
+          <a href="/learn" className="btn btn-ghost !text-xs">
             查看全部课程 <ArrowRight size={14} />
-          </Link>
+          </a>
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -188,7 +188,7 @@ export default function HomePage() {
               <p className="mt-1 text-xs leading-6 text-[color:var(--ink-soft)]">{phase.desc}</p>
               <div className="mt-4 space-y-1.5">
                 {phase.lessons.map((l) => (
-                  <Link
+                  <a
                     key={l.id}
                     href={`/learn/${l.slug}`}
                     className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-xs font-semibold transition hover:bg-white/70"
@@ -200,7 +200,7 @@ export default function HomePage() {
                     <span className="ml-auto text-[10px] font-bold text-[color:var(--ink-soft)]/60">
                       {l.minutes}′
                     </span>
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>
@@ -243,9 +243,9 @@ export default function HomePage() {
                 </span>
                 <h3 className="text-base font-black">{c.title}</h3>
                 {c.title === "AI 出题" ? (
-                  <Link href="/ai-lab" className="ml-auto text-xs font-bold text-[color:var(--pink-deep)] hover:underline">
+                  <a href="/ai-lab" className="ml-auto text-xs font-bold text-[color:var(--pink-deep)] hover:underline">
                     去试试 →
-                  </Link>
+                  </a>
                 ) : null}
               </div>
               <p className="mt-2.5 text-sm leading-7 text-[color:var(--ink-soft)]">{c.desc}</p>
@@ -267,12 +267,12 @@ export default function HomePage() {
             不需要准备什么。点开第一课，写下 print(&quot;你好，Python&quot;)，然后运行。
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href="/learn/hello-python" className="btn btn-primary !px-7 !py-3">
+            <a href="/learn/hello-python" className="btn btn-primary !px-7 !py-3">
               开始第 1 课 <ArrowRight size={17} />
-            </Link>
-            <Link href="/ai-lab" className="btn btn-soft !px-5 !py-3">
+            </a>
+            <a href="/ai-lab" className="btn btn-soft !px-5 !py-3">
               <Sparkles size={16} /> 让 AI 出几道题
-            </Link>
+            </a>
           </div>
         </div>
       </section>
