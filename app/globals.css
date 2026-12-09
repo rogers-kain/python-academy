@@ -494,6 +494,43 @@ button {
   scrollbar-width: thin;
 }
 
+.lesson-nav-toggle,
+.lesson-nav-close,
+.lesson-nav-backdrop {
+  display: none;
+}
+
+.lesson-nav-toggle {
+  width: 100%;
+  margin-bottom: 1rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow-soft);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lesson-nav-close {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-left: auto;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
 .side-link {
   display: flex;
   align-items: center;
@@ -922,9 +959,38 @@ button {
   .lesson-layout {
     grid-template-columns: 1fr;
   }
+  .lesson-nav-toggle {
+    display: flex;
+  }
   .lesson-sidebar {
-    position: static;
+    display: none;
+    position: fixed;
+    top: 80px;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
     max-height: none;
+    z-index: 70;
+    overflow: auto;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 24px 70px -24px rgba(58, 46, 77, 0.55);
+  }
+  .lesson-sidebar.open {
+    display: block;
+  }
+  .lesson-nav-close {
+    display: grid;
+  }
+  .lesson-nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    border: 0;
+    background: rgba(58, 46, 77, 0.28);
+    backdrop-filter: blur(2px);
+    cursor: pointer;
   }
 }
 

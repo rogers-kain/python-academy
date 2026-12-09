@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -11,9 +11,11 @@ import {
   Flower2,
   GraduationCap,
   ListChecks,
+  Menu,
   PlayCircle,
   Sparkles,
   Video,
+  X,
 } from "lucide-react";
 import type { Lesson } from "@/lib/types";
 import { phases, totalLessons } from "@/lib/lessons";
@@ -53,6 +55,7 @@ export function LessonView({
   const allPassed = lesson.exercises.length > 0 && passedCount >= lesson.exercises.length;
   const videos = getLessonVideos(lesson.id);
   const fired = useRef(false);
+  const [navOpen, setNavOpen] = useState(false);
 
   useEffect(() => {
     if (allPassed && !completed && !fired.current) {
@@ -83,8 +86,38 @@ export function LessonView({
         <span className="text-[color:var(--ink)]">第 {lesson.order} 课</span>
       </nav>
 
+      <button
+        type="button"
+        className="lesson-nav-toggle"
+        onClick={() => setNavOpen(true)}
+        aria-expanded={navOpen}
+        aria-controls="lesson-nav"
+      >
+        <Menu size={16} /> 课程目录
+        <span className="ml-auto text-[10px] font-bold opacity-70">
+          第 {lesson.order} / {totalLessons} 课
+        </span>
+      </button>
+
+      {navOpen ? (
+        <button
+          type="button"
+          className="lesson-nav-backdrop"
+          aria-label="关闭课程目录"
+          onClick={() => setNavOpen(false)}
+        />
+      ) : null}
+
       <div className="lesson-layout">
-        <aside className="lesson-sidebar order-2 lg:order-1">
+        <aside id="lesson-nav" className={cn("lesson-sidebar order-2 lg:order-1", navOpen && "open")}>
+          <button
+            type="button"
+            className="lesson-nav-close"
+            aria-label="关闭课程目录"
+            onClick={() => setNavOpen(false)}
+          >
+            <X size={18} />
+          </button>
           <div className="mb-4 flex items-center gap-3 rounded-2xl bg-white/70 p-3">
             <ProgressRing done={progress.completedLessons.length} total={totalLessons} size={54} stroke={6} />
             <div>
@@ -107,6 +140,7 @@ export function LessonView({
                     <Link
                       key={l.id}
                       href={`/learn/${l.slug}`}
+                      onClick={() => setNavOpen(false)}
                       className={cn("side-link", l.slug === lesson.slug && "active", done && "done")}
                     >
                       <span className="num">{done ? "✓" : l.order}</span>
