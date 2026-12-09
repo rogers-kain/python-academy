@@ -393,7 +393,7 @@ export function CodeRunner({
         </div>
       )}
 
-      {passed && (
+      {passed && allPassed && (
         <div className="flex items-center gap-1.5 text-xs font-bold text-[#2f7c6f]">
           <CheckCircle2 size={14} /> 这道题已记录为通过，刷新页面也不会丢。
         </div>
