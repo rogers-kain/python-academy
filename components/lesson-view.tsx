@@ -76,7 +76,9 @@ export function LessonView({
           首页
         </Link>
         <span className="opacity-40">/</span>
-        <span>课程</span>
+        <Link href="/learn" className="hover:text-[color:var(--pink-deep)]">
+          全部课程
+        </Link>
         <span className="opacity-40">/</span>
         <span className="text-[color:var(--ink)]">第 {lesson.order} 课</span>
       </nav>

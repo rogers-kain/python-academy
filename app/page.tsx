@@ -170,7 +170,7 @@ export default function HomePage() {
             <div className="section-kicker">LEARNING PATH</div>
             <h2 className="section-title">七个阶段，从打招呼到做出作品</h2>
           </div>
-          <Link href="/learn/hello-python" className="btn btn-ghost !text-xs">
+          <Link href="/learn" className="btn btn-ghost !text-xs">
             查看全部课程 <ArrowRight size={14} />
           </Link>
         </div>

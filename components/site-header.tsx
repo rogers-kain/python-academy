@@ -10,7 +10,7 @@ import { ProgressRing } from "@/components/progress-ring";
 
 const NAV = [
   { href: "/", label: "首页" },
-  { href: "/learn/hello-python", label: "课程" },
+  { href: "/learn", label: "课程" },
   { href: "/videos", label: "视频" },
   { href: "/playground", label: "游乐场" },
   { href: "/ai-lab", label: "AI 出题" },
@@ -71,7 +71,7 @@ export function SiteHeader() {
               {done}/{totalLessons}
             </span>
           </div>
-          <Link href={last ? `/learn/${last.slug}` : "/learn/hello-python"} className="btn btn-primary !px-4 !py-2 text-xs">
+          <Link href={last ? `/learn/${last.slug}` : "/learn"} className="btn btn-primary !px-4 !py-2 text-xs">
             <Sparkles size={14} />
             {last ? "继续学习" : "开始学习"}
           </Link>
