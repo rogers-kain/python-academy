@@ -6,13 +6,6 @@ function getPyodide() {
   if (!pyodidePromise) {
     pyodidePromise = loadPyodide({
       indexURL: new URL("./", self.location).href,
-    }).then((py) => {
-      py.setStdin({
-        stdin: () => {
-          throw new Error("练习模式不支持 input()，请直接用变量。");
-        },
-      });
-      return py;
     });
   }
   return pyodidePromise;
@@ -23,12 +16,24 @@ import io
 import json
 import sys
 import traceback
+import builtins
 
 __out = io.StringIO()
 __err = io.StringIO()
 __saved = (sys.stdout, sys.stderr)
 sys.stdout = __out
 sys.stderr = __err
+
+__dsh_inputs = list(__dsh_stdin)
+
+def __dsh_input(prompt=""):
+    if prompt:
+        print(prompt, end="")
+    if not __dsh_inputs:
+        raise RuntimeError("这道题需要输入：请在编辑器下方「运行输入」里，每行填一个值，再点运行。")
+    return __dsh_inputs.pop(0)
+
+builtins.input = __dsh_input
 
 __result = {"ok": True, "stdout": "", "stderr": "", "tests": []}
 try:
@@ -89,7 +94,7 @@ json.dumps(__result, ensure_ascii=False)
 `;
 
 self.onmessage = async (event) => {
-  const { id, code, tests } = event.data || {};
+  const { id, code, tests, stdin } = event.data || {};
   if (!id) return;
 
   try {
@@ -100,6 +105,7 @@ self.onmessage = async (event) => {
     globals.set("__dsh_code", code ?? "");
     globals.set("__dsh_globals", globals);
     globals.set("__dsh_tests", py.toPy(tests || []));
+    globals.set("__dsh_stdin", py.toPy(stdin || []));
 
     const raw = await py.runPythonAsync(WRAPPER, { globals });
     const result = JSON.parse(raw);

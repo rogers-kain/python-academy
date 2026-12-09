@@ -82,7 +82,12 @@ export function killPython() {
   pending.clear();
 }
 
-export function runPython(code: string, tests: ExerciseTest[] = [], timeoutMs = 90_000): Promise<RunResult> {
+export function runPython(
+  code: string,
+  tests: ExerciseTest[] = [],
+  stdin: string[] = [],
+  timeoutMs = 90_000,
+): Promise<RunResult> {
   const w = ensureWorker();
   const id = ++seq;
 
@@ -100,7 +105,7 @@ export function runPython(code: string, tests: ExerciseTest[] = [], timeoutMs = 
     }, timeoutMs);
 
     pending.set(id, { resolve, reject, timer });
-    onReady(() => w.postMessage({ id, code, tests }));
+    onReady(() => w.postMessage({ id, code, tests, stdin }));
   });
 }
 

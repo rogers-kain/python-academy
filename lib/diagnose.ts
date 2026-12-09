@@ -19,6 +19,7 @@ const ERROR_TITLES: Record<string, string> = {
   ValueError: "值的格式不对",
   AttributeError: "这个对象没有这个功能",
   EOFError: "程序在等输入",
+  RuntimeError: "程序运行时出了点问题",
   ModuleNotFoundError: "找不到这个模块",
   RecursionError: "递归太深了",
   UnboundLocalError: "函数里的变量还没赋值",
@@ -79,6 +80,17 @@ export function diagnose(error: string | undefined, fallbackLine?: number): Diag
 
   const hints = [...(ERROR_HINTS[type] || [])];
   const lower = message.toLowerCase();
+  let title = ERROR_TITLES[type] || "代码运行时出了点问题";
+
+  if (type === "RuntimeError" && /运行输入/.test(message)) {
+    title = "还缺运行输入";
+    hints.length = 0;
+    hints.push(
+      "这段代码用了 input()，它需要你在编辑器下方「运行输入」里填值。",
+      "每行填一个值，会按顺序传给每一次 input()。比如代码里问名字，就填：小葵。",
+      "填完再点「运行代码」，就不用改代码。",
+    );
+  }
 
   if (type === "NameError") {
     const name = message.match(/name '([^']+)' is not defined/)?.[1];
@@ -97,7 +109,7 @@ export function diagnose(error: string | undefined, fallbackLine?: number): Diag
   return {
     type,
     line,
-    title: ERROR_TITLES[type] || "代码运行时出了点问题",
+    title,
     message,
     hints: hints.length ? hints : ["从报错的最后一行开始读，找到行号，再对照这一行的括号、引号、缩进和变量名。"],
     tone: "error",

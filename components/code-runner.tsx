@@ -62,6 +62,7 @@ export function CodeRunner({
   className?: string;
 }) {
   const [code, setCode] = useState(initialCode);
+  const [stdinText, setStdinText] = useState("");
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<RunResult | null>(null);
   const [diagnosis, setDiagnosis] = useState<Diagnosis | null>(null);
@@ -85,6 +86,7 @@ export function CodeRunner({
     setPassed(false);
     setShowHints(false);
     setShowSolution(false);
+    setStdinText("");
     lastPassed.current = false;
   }, [initialCode]);
 
@@ -96,6 +98,8 @@ export function CodeRunner({
     result?.ok && tests.length > 0 && result.tests.length === tests.length && result.tests.every((t) => t.pass),
   );
 
+  const needsInput = useMemo(() => /\binput\s*\(/.test(code), [code]);
+
   const run = useCallback(async () => {
     if (running) return;
     const token = ++abortRef.current;
@@ -105,7 +109,8 @@ export function CodeRunner({
     setAi({ loading: false });
 
     try {
-      const r = await runPython(code, tests);
+      const stdin = stdinText ? stdinText.split(/\r?\n/) : [];
+      const r = await runPython(code, tests, stdin);
       if (token !== abortRef.current) return;
       setResult(r);
       if (!r.ok) {
@@ -129,7 +134,7 @@ export function CodeRunner({
     } finally {
       if (token === abortRef.current) setRunning(false);
     }
-  }, [code, onPass, running, tests]);
+  }, [code, onPass, running, stdinText, tests]);
 
   async function askAi() {
     if (!result?.error) return;
@@ -169,6 +174,7 @@ export function CodeRunner({
     setDiagnosis(null);
     setAi({ loading: false });
     setPassed(false);
+    setStdinText("");
     lastPassed.current = false;
   }
 
@@ -205,6 +211,22 @@ export function CodeRunner({
             }
           }}
         />
+        {needsInput && (
+          <div className="border-t border-white/10 bg-[#1b1526] px-3 py-2">
+            <label htmlFor="run-stdin" className="flex flex-wrap items-center gap-2 text-[10px] font-bold text-white/50">
+              运行输入
+              <span className="font-normal text-white/30">每行一个值，按顺序喂给 input()</span>
+            </label>
+            <textarea
+              id="run-stdin"
+              value={stdinText}
+              onChange={(e) => setStdinText(e.target.value)}
+              rows={2}
+              placeholder="例如：小葵"
+              className="mt-1.5 w-full resize-y rounded-xl border border-white/10 bg-[#120e19] px-3 py-2 text-xs leading-6 text-white/80 outline-none placeholder:text-white/20 focus:border-[color:var(--pink)]/60"
+            />
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-2 border-t border-white/10 bg-[#1b1526] px-3 py-2">
           <button type="button" className="btn btn-primary !px-4 !py-2 text-xs" onClick={() => void run()} disabled={running}>
             {running ? <Loader2 size={14} className="animate-spin" /> : <Play size={14} fill="currentColor" />}
