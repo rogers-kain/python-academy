@@ -16,7 +16,7 @@ const readyWaiters = new Set<() => void>();
 
 function ensureWorker() {
   if (worker) return worker;
-  worker = new Worker("/pyodide/worker.js", { type: "module" });
+  worker = new Worker("/pyodide/worker.js?v=20261209", { type: "module" });
 
   worker.onmessage = (event: MessageEvent) => {
     const data = event.data as
